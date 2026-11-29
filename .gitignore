@@ -1,0 +1,6 @@
+__pycache__/
+checkpoints/
+*.parquet
+*.pt
+*.safetensors
+topic-brief-2026-11-29.md

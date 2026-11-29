@@ -1,0 +1,68 @@
+# Environmental GRPO on synthetic graph search, one 24 GB GPU shared by the trainer and a vLLM server.
+# Pipeline test only: Qwen3-4B with LoRA stands in for Inkling, which needs 4 large GPUs.
+# Server: ~/.cache/halo-vllm-extra/serve.sh Qwen/Qwen3-4B-Instruct-2507   (VLLM_GPU_UTIL=0.4)
+# Train:  bash run_train.sh
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+# --- Environment ---
+environment_type: graph_search
+max_turns: 6
+rewards:
+  - source: environment
+
+# --- Rollouts ---
+rollout_backend: vllm
+rollout_server_url: "http://localhost:8000"
+rollout_actor_budget: 8
+enable_prefetch: false
+rollout_temperature: 1.0
+rollout_max_tokens: 512
+sync_weights_every_n_steps: 1
+
+# --- Dataset ---
+dataset:
+  - ./data/train.jsonl
+test_size: null
+context_fields: [graph, start, relations, valid_endpoints]
+
+# --- GRPO ---
+num_generations: 4
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+loss_type: dapo
+
+# --- Training ---
+per_device_train_batch_size: 8   # 2 prompts x 4 generations per step
+gradient_accumulation_steps: 1
+max_steps: 10
+learning_rate: 1.0e-5
+lr_scheduler_type: constant
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+
+# --- PEFT ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+lora_task_type: CAUSAL_LM
+
+# --- Output ---
+output_dir: checkpoints/graph-grpo-qwen3-4b-1gpu
+eval_strategy: "no"
+save_strategy: "no"
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+log_completions: true
+num_completions_to_print: 2
