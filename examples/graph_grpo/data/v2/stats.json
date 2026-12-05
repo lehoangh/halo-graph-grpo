@@ -1,0 +1,111 @@
+{
+ "config": {
+  "unanswerable": 0.15,
+  "history": [
+   2,
+   4
+  ],
+  "lookalikes": [
+   0,
+   2
+  ],
+  "tight": 0.3,
+  "missing": 0.2,
+  "slack": 1,
+  "seed": 0,
+  "hops": [
+   2,
+   3,
+   4
+  ],
+  "long_hops": [
+   5
+  ]
+ },
+ "splits": {
+  "train": {
+   "rows": 2048,
+   "hops": {
+    "2": 683,
+    "3": 683,
+    "4": 682
+   },
+   "unanswerable": 307,
+   "chains": 37,
+   "mean_edges": 25.103,
+   "shortcut_reward": {
+    "oracle": 1.0,
+    "date_blind": 0.09,
+    "never_abstain": 0.863,
+    "always_abstain": 0.15
+   },
+   "date_blind_by_hops": {
+    "2": 0.124,
+    "3": 0.075,
+    "4": 0.07
+   }
+  },
+  "test": {
+   "rows": 192,
+   "hops": {
+    "2": 64,
+    "3": 64,
+    "4": 64
+   },
+   "unanswerable": 29,
+   "chains": 30,
+   "mean_edges": 24.661,
+   "shortcut_reward": {
+    "oracle": 1.0,
+    "date_blind": 0.099,
+    "never_abstain": 0.865,
+    "always_abstain": 0.151
+   },
+   "date_blind_by_hops": {
+    "2": 0.109,
+    "3": 0.078,
+    "4": 0.109
+   }
+  },
+  "test_long": {
+   "rows": 128,
+   "hops": {
+    "5": 128
+   },
+   "unanswerable": 19,
+   "chains": 4,
+   "mean_edges": 56.477,
+   "shortcut_reward": {
+    "oracle": 1.0,
+    "date_blind": 0.102,
+    "never_abstain": 0.867,
+    "always_abstain": 0.148
+   },
+   "date_blind_by_hops": {
+    "5": 0.102
+   }
+  },
+  "dev": {
+   "rows": 128,
+   "hops": {
+    "2": 43,
+    "3": 43,
+    "4": 42
+   },
+   "unanswerable": 19,
+   "chains": 36,
+   "mean_edges": 26.258,
+   "shortcut_reward": {
+    "oracle": 1.0,
+    "date_blind": 0.078,
+    "never_abstain": 0.859,
+    "always_abstain": 0.148
+   },
+   "date_blind_by_hops": {
+    "2": 0.116,
+    "3": 0.047,
+    "4": 0.071
+   }
+  }
+ }
+}
